@@ -9,3 +9,7 @@ Dashboard interactivo sobre la industria de los videojuegos: cuánto factura fre
 - Un solo archivo HTML, sin librerías.
 
 Autor: Juan Ignacio Fernández · [LinkedIn](https://www.linkedin.com/in/juan-ignacio-fernandez-8b972626a)
+
+## Datos
+
+Las tablas de cada gráfico están en la carpeta [`datos`](datos/), en CSV, con un README que explica cómo se armó la base.
