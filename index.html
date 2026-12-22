@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Videojuegos en números 2026 · Juan Ignacio Fernández</title>
+<meta name="description" content="La industria de entretenimiento que más factura: cuánto gana, cuál es la clave, por qué despide, si el indie sobrevive y el caso GTA VI. Análisis propio con fuentes públicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070f;--surf:#10101e;--surf2:#161629;--line:#2a2a48;--ink:#f2f0ff;--mut:#a3a2c4;--dim:#6d6c92;
+--pink:#ff4f8b;--cyan:#38e1ff;--lime:#a8ff3e;--yel:#ffd23f;--vio:#9d7bff;--red:#ff5a4f;
+--px:'Press Start 2P',monospace;--hd:'Space Grotesk',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--bd);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* barra superior */
+.top{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:58px}
+.brand{font:12px/1.4 var(--px);letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;background:var(--pink);box-shadow:4px 4px 0 var(--cyan);display:inline-block}
+.xp{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.xp-bar{flex:1;height:12px;border:2px solid var(--ink);padding:2px;position:relative;background:var(--bg)}
+.xp-bar b{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--lime) 0 8px,#7fd82a 8px 10px);transition:width .2s}
+.xp-lv{font:10px var(--px);color:var(--lime);white-space:nowrap}
+@media(max-width:640px){.brand span{display:none}.top .wrap{gap:10px}}
+/* hero */
+.hero{padding:64px 0 34px;position:relative}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 85% 10%,rgba(157,123,255,.18),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(255,79,139,.12),transparent 70%)}
+.ins{font:11px var(--px);color:var(--yel);letter-spacing:.08em;display:inline-flex;gap:10px;align-items:center}
+.ins::before{content:"";width:9px;height:9px;background:var(--yel);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font:700 clamp(34px,5.6vw,64px)/1.03 var(--hd);letter-spacing:-.025em;margin:18px 0 18px;max-width:900px}
+h1 em{font-style:normal;color:var(--pink);text-shadow:3px 3px 0 rgba(56,225,255,.35)}
+.dek{font-size:18px;color:var(--mut);max-width:740px;margin:0 0 34px}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.hud{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.hud{grid-template-columns:1fr}}
+.hd{border:2px solid var(--line);background:var(--surf);padding:16px 16px 14px;position:relative;box-shadow:4px 4px 0 #000}
+.hd .l{font:9px/1.6 var(--px);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.hd .v{font:700 30px/1.1 var(--hd);margin:10px 0 6px;letter-spacing:-.02em}
+.hd .d{font-size:13px;color:var(--mut)}
+.hd:nth-child(1) .v{color:var(--lime)}.hd:nth-child(2) .v{color:var(--cyan)}.hd:nth-child(3) .v{color:var(--yel)}.hd:nth-child(4) .v{color:var(--pink)}
+.asof{font-size:12.5px;color:var(--dim);margin:16px 0 0}
+/* mundos */
+.world{margin:56px 0 18px;display:flex;align-items:center;gap:16px}
+.world span{font:12px var(--px);color:var(--bg);background:var(--cyan);padding:9px 12px;box-shadow:4px 4px 0 var(--pink);white-space:nowrap}
+.world h2{font:700 24px/1.2 var(--hd);margin:0}
+.world p{margin:2px 0 0;color:var(--mut);font-size:14px}
+/* niveles */
+.lv{border:2px solid var(--line);background:linear-gradient(180deg,var(--surf),#0c0c18);padding:30px 32px 26px;margin:0 0 22px;position:relative;box-shadow:6px 6px 0 #000;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.lv.in{opacity:1;transform:none}
+@media(max-width:640px){.lv{padding:24px 18px 20px}}
+.lv-k{font:10px var(--px);color:var(--lime);letter-spacing:.06em;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.lv-k b{background:var(--lime);color:var(--bg);padding:5px 7px}
+.lv h3{font:700 clamp(23px,3vw,31px)/1.17 var(--hd);letter-spacing:-.02em;margin:0 0 10px;max-width:880px}
+.lv .p{display:inline-block;font-size:12.5px;color:var(--mut);border-left:3px solid var(--vio);padding:3px 10px;background:var(--surf2);margin-bottom:18px}
+.take{margin:20px 0 0;padding:14px 0 0 16px;border-top:2px dashed var(--line);font-weight:600;font-size:15px;position:relative}
+.take::before{content:"▶";position:absolute;left:0;top:14px;color:var(--yel);font-size:11px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut);margin:0 0 12px}
+.lg span{display:inline-flex;align-items:center;gap:7px}.lg i{width:11px;height:11px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:#000;border:2px solid var(--ink);padding:8px 10px;font-size:12.5px;line-height:1.45;opacity:0;transition:opacity .12s;z-index:5;max-width:260px;box-shadow:3px 3px 0 var(--pink)}
+.tip b{display:block;font:9px/1.6 var(--px);color:var(--yel);margin-bottom:4px}
+.fig{position:relative}
+svg text{fill:var(--mut);font:12px var(--bd)}
+svg .big{fill:var(--ink);font-weight:700}
+/* fichas */
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
+.st div{border:2px solid var(--line);padding:12px 14px;background:var(--bg)}
+.st b{display:block;font:700 22px/1.15 var(--hd);color:var(--yel);margin-bottom:4px}
+.st p{margin:0;font-size:13px;color:var(--mut)}
+/* controles */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.btn{font:9px/1 var(--px);color:var(--ink);background:var(--surf2);border:2px solid var(--line);padding:10px 12px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.btn:hover{border-color:var(--mut)}
+.btn.on{background:var(--yel);color:var(--bg);border-color:var(--yel)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.yr{display:flex;align-items:center;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.yr label{font:10px var(--px);color:var(--mut)}
+.yr output{font:16px var(--px);color:var(--yel);min-width:64px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:180px;max-width:440px;height:12px;background:var(--surf2);border:2px solid var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--yel);border:2px solid #000;cursor:pointer;box-shadow:2px 2px 0 #000}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--yel);border:2px solid #000;border-radius:0;cursor:pointer}
+/* barras html */
+.hb{display:grid;gap:12px}
+.hb-r{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:14px;align-items:center}
+.hb-n{font-weight:600;font-size:14px;line-height:1.3}.hb-n small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.hb-t{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--surf2) 0 10px,#131325 10px 12px)}
+.hb-f{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .9s steps(24)}
+.hb-v{position:absolute;top:50%;transform:translateY(-50%);font:11px var(--px);white-space:nowrap;transition:left .9s steps(24)}
+@media(max-width:560px){.hb-r{grid-template-columns:1fr;gap:5px}}
+/* grilla de pixeles */
+.gw{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;align-items:center}
+@media(max-width:720px){.gw{grid-template-columns:1fr}}
+.g100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:340px}
+.g100 i{aspect-ratio:1;background:var(--surf2);transition:background .35s,transform .2s;cursor:default}
+.g100 i.hl{transform:scale(1.12)}
+.gl{display:grid;gap:10px}
+.gl div{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:baseline;padding:10px 12px;border:2px solid var(--line);background:var(--bg);cursor:default}
+.gl div:hover,.gl div.hl{border-color:var(--mut)}
+.gl i{width:14px;height:14px;display:block;transform:translateY(2px)}
+.gl b{font:13px var(--px)}
+.gl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
+/* ficha de personaje */
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.sheet{grid-template-columns:1fr}}
+.sheet h4{font:11px var(--px);margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.sheet .bf h4{color:var(--lime)}.sheet .db h4{color:var(--red)}
+.sk{display:grid;grid-template-columns:128px minmax(0,1fr);min-height:92px;gap:4px 14px;align-items:center;border:2px solid var(--line);background:var(--bg);padding:12px 14px;margin-bottom:10px}
+.sk b{font:700 22px/1 var(--hd);grid-row:span 2}
+.bf .sk b{color:var(--lime)}.db .sk b{color:var(--red)}
+.sk span{font-size:13.5px;line-height:1.4}
+.sk small{font-size:11.5px;color:var(--dim)}
+.sk .m{grid-column:2;height:6px;background:var(--surf2);position:relative}
+.sk .m i{position:absolute;left:0;top:0;bottom:0}
+/* presupuestos */
+.bd{display:grid;gap:10px}
+.bd-r{display:grid;grid-template-columns:minmax(150px,230px) 1fr minmax(150px,260px);gap:16px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.bd-n{font-weight:700;font-size:14px;line-height:1.3}.bd-n small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.bd-t{height:18px;background:var(--surf2);position:relative}
+.bd-t i{position:absolute;left:0;top:0;bottom:0}
+.bd-t span{position:absolute;top:50%;transform:translateY(-50%);font:10px var(--px);white-space:nowrap}
+.bd-o{font-size:13px;line-height:1.4;padding-left:12px;border-left:3px solid}
+.bd-o b{font:9px var(--px);display:block;margin-bottom:3px}
+@media(max-width:760px){.bd-r{grid-template-columns:1fr;gap:6px}.bd-o{padding-left:10px}}
+/* jefe final */
+.boss{display:grid;gap:14px}
+.bs-r{display:grid;grid-template-columns:minmax(130px,250px) 1fr;gap:14px;align-items:center}
+.bs-n{font-weight:700;font-size:14px;line-height:1.3}.bs-n small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.bs-t{height:26px;border:2px solid var(--ink);padding:3px;position:relative;background:#000}
+.bs-t i{display:block;height:100%;width:0;transition:width 1.4s steps(30)}
+.bs-t span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:10px var(--px);text-shadow:2px 2px 0 #000}
+.bs-t span.in{right:12px;color:#000;text-shadow:none;background:var(--ink);padding:3px 5px}
+.bs-r.me .bs-n{color:var(--yel)}
+@media(max-width:560px){.bs-r{grid-template-columns:1fr;gap:5px}}
+/* final */
+.over{border:2px solid var(--pink);background:linear-gradient(160deg,#1a0b1d,#0c0c18);padding:34px 32px;box-shadow:6px 6px 0 #000;margin:30px 0 22px}
+.over h3{font:22px/1.3 var(--px);color:var(--pink);margin:0 0 6px;letter-spacing:.02em}
+.over > p{color:var(--mut);margin:0 0 22px}
+.ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px}
+.ovg div{border-top:4px solid var(--vio);padding-top:12px}
+.ovg b{font:10px var(--px);color:var(--yel)}
+.ovg h4{font:700 17px/1.25 var(--hd);margin:8px 0 6px}
+.ovg p{margin:0;font-size:14px;color:var(--mut)}
+.cont{display:inline-block;margin-top:24px;font:11px var(--px);color:var(--bg);background:var(--yel);padding:12px 14px;text-decoration:none;box-shadow:4px 4px 0 #000}
+/* fuentes */
+details.src{border:2px solid var(--line);background:var(--surf);margin:22px 0 0;padding:0}
+details.src summary{cursor:pointer;font:11px var(--px);color:var(--cyan);padding:18px 20px;list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary::after{content:" +"}details.src[open] summary::after{content:" −"}
+.srcb{padding:0 20px 20px;font-size:13.5px;color:var(--mut)}
+.srcb ul{padding-left:18px;margin:0 0 14px}.srcb li{margin-bottom:6px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:12.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:9px var(--px);color:var(--yel);font-weight:400}
+td:first-child{color:var(--ink);font-weight:600;width:22%}
+footer{padding:40px 0 60px;text-align:center}
+footer p{font:10px/2 var(--px);color:var(--dim);margin:0}
+footer b{display:block;font:18px var(--px);color:var(--lime);margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.lv{opacity:1;transform:none}}
+.qlg{display:none;list-style:none;margin:10px 0 0;padding:0;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12.5px}
+.qlg b{font:9px var(--px);margin-right:8px}
+@media(max-width:559px){.qlg{display:grid}}
+.why-h{font:10px var(--px);color:var(--pink);margin:24px 0 10px;line-height:1.6}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.why div{border:2px solid var(--line);background:var(--bg);padding:12px 14px}
+.why b{font:10px var(--px);color:#000;background:var(--pink);padding:4px 6px;display:inline-block}
+.why h5{font:700 15px/1.25 var(--hd);margin:10px 0 6px}
+.why p{margin:0;font-size:13px;color:var(--mut);line-height:1.5}
+.ip{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ip li{display:grid;grid-template-columns:30px minmax(0,1.3fr) 92px minmax(0,1fr);gap:12px;align-items:center;border:2px solid var(--line);border-left:6px solid var(--c);background:var(--bg);padding:9px 12px;opacity:0;transform:translateX(-12px);transition:opacity .3s steps(4),transform .3s steps(4)}
+.ip li.on{opacity:1;transform:none}
+.ip li b{font:11px var(--px);color:var(--dim)}
+.ip strong{display:block;font-size:14px}.ip small{color:var(--dim);font-size:12px}
+.ip .ch{font:8px var(--px);border:2px solid;padding:5px 6px;text-align:center}
+.ip em{font-style:normal;font-size:12.5px;color:var(--mut)}
+.ip em.film{color:var(--pink);font-weight:600}
+@media(max-width:640px){.ip li{grid-template-columns:26px minmax(0,1fr);row-gap:4px;padding:8px 10px}.ip .ch{display:none}.ip em{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i><span>VIDEOJUEGOS EN NÚMEROS 2026</span></div>
+  <div class="xp" aria-hidden="true"><div class="xp-bar"><b id="xpb"></b></div><div class="xp-lv" id="xpl">LV 0-0</div></div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div class="ins">PRESS START</div>
+  <h1>Factura el triple que el cine y la música juntos. <em>Y no para de despedir.</em></h1>
+  <p class="dek">Los videojuegos mueven más plata que el cine y la música juntos, y 2026 es su año récord. Pero detrás del número hay otra historia: se juega siempre a lo mismo, cada juego grande cuesta como una película y la mayoría de los que salen no recupera ni lo que costó publicarlos.</p>
+  <div class="hud" id="hud"></div>
+  <p class="asof">Datos revisados al 22 de diciembre de 2026 · Montos en dólares de cada año · Fuentes y metodología al final</p>
+</section>
+
+<div id="game"></div>
+
+<section class="over" id="fin">
+  <h3>GAME OVER?</h3>
+  <p>Lo que dicen los números.</p>
+  <div class="ovg" id="ovg"></div>
+  <a class="cont" href="#">▶ CONTINUE? VOLVER ARRIBA</a>
+</section>
+
+<details class="src" id="fuentes"><summary>FUENTES Y METODOLOGÍA</summary><div class="srcb" id="srcb"></div></details>
+</main>
+<footer><b>THANKS FOR PLAYING</b><p>Análisis propio con fuentes públicas · Juan Ignacio Fernández</p></footer>
+
+<script>
+const C={pink:'var(--pink)',cyan:'var(--cyan)',lime:'var(--lime)',yel:'var(--yel)',vio:'var(--vio)',red:'var(--red)',mut:'var(--mut)',dim:'var(--dim)'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,d=0)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+const HUD=[
+ {l:'Mercado mundial · 2026',v:'US$ 216.900 M',d:'Récord: +7,6% (Newzoo, proyección)'},
+ {l:'Jugadores',v:'3.700 M',d:'Casi la mitad del planeta'},
+ {l:'GTA VI · primer día',v:'US$ 3.790 M',d:'El mayor estreno del entretenimiento'},
+ {l:'Despidos 2022–2026',v:'≈ 58.000',d:'El peor año fue 2024: 15.631'}];
+
+/* ====== NIVELES ====== */
+const W=[
+ {w:'MUNDO 1',t:'La industria',s:'Qué tan grande es, de dónde sale la plata y por qué igual despide',lv:[
+  {id:'l11',k:'1-1',n:'La sorpresa',q:'Los videojuegos facturan el triple que el cine y la música grabada juntos',p:'Facturación mundial por año · US$ miles de millones · mové el año',t:'race',
+   d:{yrs:[2017,2018,2019,2020,2021,2022,2023,2024,2025],r:[
+     ['Videojuegos','gasto en juegos, sin consolas',C.lime,[121.7,134.9,152.1,177.8,180.3,182.9,183.9,182.7,201.6]],
+     ['Cine en salas','venta de entradas',C.pink,[40.6,41.1,42.2,12.0,21.6,25.9,33.9,30.0,33.6]],
+     ['Música grabada','ingresos de las discográficas',C.cyan,[17.3,19.1,20.2,21.6,25.9,26.2,28.6,29.6,31.7]]],
+     st:[['×2,1 → ×3,1','veces lo que suman cine y música: en 2017 ya los duplicaba; en 2025, los triplica'],['2020','el año que lo cambió todo: los cines cerraron y los juegos crecieron 17%']]},
+   take:'No es algo nuevo: en 2017 los videojuegos ya facturaban el doble que el cine y la música juntos. La pandemia ensanchó la brecha y nunca se volvió a cerrar. En 2025 pasaron por primera vez los US$ 200.000 M.'},
+  {id:'l12',k:'1-2',n:'La clave',q:'La mitad de la plata sale del celular, y casi todo se gasta adentro del juego',p:'De cada 100 dólares que se gastan en juegos · tocá para cambiar la vista',t:'grid',
+   d:{views:[
+     {b:'DÓNDE SE JUEGA',cap:'Gasto mundial por dispositivo · proyección 2026',c:[['Celular',57,C.lime,'US$ 121.100 M. Casi todos los juegos son gratis y se paga adentro.'],['Consola',22,C.cyan,'US$ 46.900 M. Este año la empujó GTA VI.'],['PC',21,C.vio,'US$ 45.900 M. Steam, Roblox y los juegos competitivos.']]},
+     {b:'CÓMO SE PAGA',cap:'Gasto en juegos de PC por tipo de compra · 2024',c:[['Compras dentro del juego',58,C.pink,'Skins, pases de temporada, monedas virtuales.'],['Expansiones (DLC)',14,C.yel,'Contenido nuevo para un juego que ya compraste.'],['El juego en sí',28,C.mut,'Lo que pagás para tenerlo. Cayó 2,6% en 2024.']]}],
+     st:[['75%','del gasto mundial en software de juegos va a compras dentro del juego y expansiones, según Daniel Ahmad (Niko Partners)'],['1.650 M','personas pagan algo por jugar, de 3.700 M de jugadores']]},
+   take:'El negocio dejó de ser vender un juego. En el celular casi todos son gratis, y en la PC el juego en sí es menos de un tercio de lo que se gasta. La plata está en lo que se compra después: por eso a la industria le conviene que juegues al mismo juego durante años.'},
+  {id:'l1c',k:'1-3',n:'El cambio',q:'En 2017, dos tercios de lo que facturaban EA y Take-Two venían de vender el juego. Hoy, tres de cada cuatro dólares llegan después de la compra',p:'% de la facturación anual que viene de compras dentro del juego, expansiones y suscripciones · años fiscales (abril a marzo)',t:'ln2',
+   d:{x:['2017','2018','2019','2020','2021','2022','2023','2024','2025'],s:[
+     ['EA','FIFA / EA Sports FC, Apex Legends, Los Sims',C.cyan,[33,40,null,66,71,71,null,null,73]],
+     ['Take-Two','Rockstar (GTA, Red Dead), 2K (NBA 2K) y, desde 2022, Zynga',C.pink,[26,42,null,null,62,null,null,79,79]],
+     ['Ubisoft','Assassin’s Creed, Rainbow Six Siege, Far Cry',C.yel,[null,28,32,null,null,null,58,38,44]]],
+     st:[['Ultimate Team','el modo de FIFA / EA Sports FC en el que se compran sobres de jugadores: de ahí sale una parte sustancial de lo que EA factura después de la compra'],['GTA Online','el modo online de GTA V, que se juega gratis con el juego y vive de lo que se compra adentro']]},
+   take:'En menos de diez años, EA y Take-Two dejaron de depender del día del lanzamiento. Lo que más plata les deja son juegos que ya salieron hace años y se siguen jugando: un FIFA nuevo cada temporada, GTA Online desde 2013. Ubisoft va por el mismo camino pero a los saltos: los años en que lanza un Assassin’s Creed grande pesa más la venta del juego, y en 2025-26 llegó al 61%. Es la razón de fondo de por qué todo se parece a un servicio.'},
+  {id:'l13',k:'1-4',n:'¿Sube o baja?',q:'Creció con la pandemia, quedó planchado tres años y en 2025 volvió a romper el récord',p:'Gasto mundial en videojuegos · US$ miles de millones · 2026 es proyección',t:'line',
+   d:{x:['2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'],v:[121.7,134.9,152.1,177.8,180.3,182.9,183.9,182.7,201.6,216.9],pr:1,
+     ev:[[3,'Pandemia','+17% en un año'],[5,'Tres años planos','entre US$ 180.000 y 184.000 M'],[8,'Récord','pasa los US$ 200.000 M'],[9,'GTA VI','+7,6% proyectado']],
+     st:[['4,4% → 3,2%','crecimiento anual de la cantidad de jugadores: en 2026 y en promedio hasta 2029'],['52%','del gasto mundial está en solo dos países: China y EE.UU.']]},
+   take:'Entre 2021 y 2024 el mercado no creció, y descontando la inflación se achicó. El salto de 2025 vino de pocos lados: China, Roblox y lanzamientos puntuales. Para adelante, Newzoo espera que crezca menos, porque cada vez quedan menos jugadores nuevos por sumar.'},
+  {id:'l14',k:'1-5',n:'Ficha del personaje',q:'Muchos jugadores y mucha plata, pero cada vez cuesta más sumar',p:'Fortalezas y debilidades de la industria · último dato disponible',t:'sheet',
+   d:{bf:[['3.700 M','personas juegan en el mundo','Newzoo, 2026',45],['+7,6%','crece el mercado en 2026, su mejor año','Newzoo, proyección',76],['+7,9%','crece Latinoamérica, por encima del promedio','Newzoo, 2026',79],['7,9%','del tiempo de juego en PC y consolas fue para Roblox en 2025, contra 3,3% en 2021','Newzoo',79]],
+      db:[['−25%','cayeron las descargas de juegos de celular en el primer semestre de 2026','Newzoo',25],['−55%','cayó la inversión privada en estudios en 2025','Matthew Ball / Epyllion',55],['US$ 300 M','cuesta hoy un juego grande hecho en EE.UU. o Canadá','Jason Schreier, Bloomberg',90],['14%','del tiempo en Steam fue para juegos lanzados ese año','Matthew Ball / Epyllion, 2025',14]]},
+   take:'Las fortalezas son de tamaño: nadie en el entretenimiento tiene tantos clientes. Las debilidades son de crecimiento: cuesta sumar jugadores nuevos, hacer un juego cuesta cada vez más y los inversores se están yendo.'},
+  {id:'l15',k:'1-6',n:'El costo',q:'Récord de plata, récord de despidos: unos 58.000 empleos perdidos desde 2022',p:'Personas despedidas en la industria por año · 2026 es proyección',t:'cols',
+   d:{x:['2022','2023','2024','2025','2026'],v:[8500,10500,15631,9197,14259],pr:1,
+     why:[['La apuesta de la pandemia','Entre 2017 y 2021 la industria sumó unos 150.000 empleos, contando con que el boom de 2020 iba a durar. No duró: el mercado quedó casi plano hasta 2024.'],['Se terminó la plata barata','Con las tasas de interés en alza desde 2022, los inversores se retiraron: en 2025 la inversión privada en estudios cayó 55%.'],['Cada juego es una apuesta más grande','Con presupuestos de US$ 300 M y años de desarrollo, un solo fracaso alcanza para cerrar un estudio, como pasó con Concord.'],['Terminar un juego y achicar','Se repite un patrón: el estudio lanza un juego grande y después despide al equipo que ya no necesita. Las compras grandes, como la de Activision por Microsoft, sumaron recortes para evitar puestos duplicados.']],
+     st:[['34%','de los desarrolladores encuestados por GDC fue despedido en los últimos dos años'],['35 estudios','cerraron en 2026 hasta octubre, entre ellos BioWare y Bluepoint Games']]},
+   take:'Los despidos no vienen de que la industria venda menos, sino de que cada juego cuesta más y la plata se concentra en pocos títulos. Los estudios recortan para proteger sus márgenes, incluso en años de récord como 2025 y 2026.'}]},
+ {w:'MUNDO 2',t:'Los juegos',s:'Quién gana y quién pierde adentro de la industria',lv:[
+  {id:'l21',k:'2-1',n:'El rival',q:'El rival de un juego nuevo es un juego viejo: el 86% de las horas en Steam fue para títulos de otros años',p:'De cada 100 horas jugadas en Steam en 2025',t:'grid',
+   d:{views:[{b:'HORAS EN STEAM',cap:'Steam, 2025',c:[['Juegos de otros años',86,C.mut,'Counter-Strike 2 y otros clásicos que se actualizan cada temporada.'],['Los 4 nuevos más jugados',7,C.lime,'La mitad del tiempo en juegos nuevos se fue a solo cuatro títulos.'],['El resto de los estrenos',7,C.pink,'Más de 20.000 juegos se repartieron lo que quedó.']]}],
+     st:[['5 de 5','juegos más jugados en PlayStation y Xbox en EE.UU. fueron los mismos en 2025 que en 2024: Fortnite, Call of Duty, GTA V, Roblox y Minecraft'],['9 años','cumple Fortnite, el más jugado de los dos']]},
+   take:'Un juego que se actualiza cada temporada nunca termina, y eso le quita espacio a todo lo nuevo. Es el mismo problema que tienen las series de streaming, pero más extremo: acá el clásico no solo compite, gana.'},
+  {id:'l22',k:'2-2',n:'Los gigantes',q:'Gastar más no garantiza vender más: varios de los mayores éxitos salieron de presupuestos chicos',p:'Presupuesto vs. copias vendidas de los juegos más importantes de 2023 a 2026 · escalas que se multiplican por 10',t:'quad',
+   d:{bx:100,by:5,r:[
+     ['Marvel’s Spider-Man 2',2023,300,11,'11 M de copias en seis meses. Presupuesto según documentos filtrados de Insomniac.'],
+     ['007 First Light',2026,200,3,'Más de 3 M de copias en dos semanas; según IO Interactive necesitaba unas 4 M para recuperar lo invertido. Presupuesto: unos 1.300 M de coronas danesas, según la televisión pública danesa.'],
+     ['Resident Evil Requiem',2026,90,8.06,'Más de 8 M de copias en cinco meses: el Resident Evil que más rápido vendió. Presupuesto: menos de US$ 100 M, según versiones de prensa.',0,{s:'r',dy:4}],
+     ['Astro Bot',2024,62,4.7,'Unas 4,7 M de copias, según Alinea Analytics. Juego del Año 2024. Presupuesto: entre US$ 50 y 75 M, según versiones de prensa.',0,{s:'r',dy:6}],
+     ['Ghost of Yōtei',2025,60,3.3,'Más de 3,3 M de copias en sus primeras semanas. Sucker Punch dijo que costó parecido a Ghost of Tsushima, unos US$ 60 M.',0,{s:'l',dy:6}],
+     ['Concord',2024,200,0.025,'Unas 25.000 copias. Sony lo sacó de venta a las dos semanas y cerró el estudio. Presupuesto: acuerdo de desarrollo informado por Kotaku.'],
+     ['Alan Wake 2',2023,75,2,'2 M de copias. Recuperó lo invertido recién 14 meses después. Presupuesto: estimación de analistas finlandeses, con marketing.'],
+     ['Black Myth: Wukong',2024,43,20,'Unas 20 M de copias en su primer mes, según la prensa china. Presupuesto estimado.'],
+     ['Kingdom Come: Deliverance II',2025,41,6,'6 M de copias. Presupuesto según su director, Daniel Vávra.'],
+     ['Clair Obscur: Expedition 33',2025,10,8,'8 M de copias en su primer año. El estudio dijo que costó menos de US$ 10 M.'],
+     ['Palworld',2024,7,32,'32 M de jugadores, incluidos los de Game Pass (no son todas copias vendidas). Costó menos de ¥1.000 M según Pocketpair.',1]],
+     st:[['US$ 560 M','registró Sony como pérdida por Marathon (2026), el nuevo juego de Bungie'],['US$ 200 M','perdió Warner con Suicide Squad: Kill the Justice League (2024)'],['×15','creció el costo de un gran juego de Sony entre Uncharted 2 (2009, unos US$ 20 M) y Spider-Man 2']]},
+   take:'Los grandes estudios gastan cada vez más, pero los éxitos más sorprendentes de estos años salieron de presupuestos chicos. Lo caro sigue pudiendo funcionar, como Spider-Man 2, pero cuando falla se lleva puesto un estudio entero. Es la misma pregunta que se hace el cine con sus blockbusters.'},
+  {id:'l23',k:'2-3',n:'Los chicos',q:'El indie sobrevive, pero solo arriba de todo: dos de cada tres juegos de Steam no llegan a facturar US$ 1.000',p:'De cada 100 juegos lanzados en Steam en 2025, según lo que facturaron',t:'grid',
+   d:{views:[{b:'JUEGOS EN STEAM',cap:'Lanzamientos de 2025 · estimación de Gamalytic',c:[['Menos de US$ 1.000',66,C.red,'Ni siquiera recuperan los US$ 100 que cobra Steam por publicar.'],['Entre US$ 1.000 y 100.000',26,C.mut,'Dan para un proyecto chico, no para vivir de esto.'],['Más de US$ 100.000',8,C.lime,'Acá están los que se convierten en noticia.']]}],
+     st:[['25%','de lo que facturó Steam en 2025 fue de juegos indie (Alinea Analytics)'],['7 M','copias vendió Hollow Knight: Silksong en tres meses, hecho por un estudio de pocas personas']]},
+   take:'En 2025 salieron más de 20.000 juegos en Steam, un récord. Casi la mitad vendió menos de 100 copias. Pero arriba de todo, Hollow Knight: Silksong y Schedule I quedaron entre los más vendidos del año junto a Elden Ring Nightreign y Battlefield 6, sin una editorial grande atrás.'},
+  {id:'l2i',k:'2-4',n:'Las ideas',q:'Ninguno de los 10 juegos más vendidos de 2025 es una idea nueva: todos son sagas, licencias o una remasterización',p:'Los 10 juegos más vendidos en EE.UU. (en dólares) · de dónde viene cada uno',t:'ips',
+   d:{views:[
+    {b:'2025',q:'Ninguno de los 10 juegos más vendidos de 2025 es una idea nueva: todos son sagas, licencias o una remasterización',
+     r:[['Battlefield 6','EA','sec','Saga que empezó en 2002'],['NBA 2K26','Take-Two (2K)','lic','Licencia de la NBA'],['Borderlands 4','Take-Two (2K)','sec','Saga de 2009 · llegó al cine en 2024'],['Monster Hunter Wilds','Capcom','sec','Saga de 2004 · llegó al cine en 2020'],['Call of Duty: Black Ops 7','Microsoft','sec','Saga que empezó en 2003'],['Madden NFL 26','EA','lic','Licencia de la NFL'],['EA Sports College Football 26','EA','lic','Licencia del fútbol americano universitario'],['EA Sports FC 26','EA','lic','Licencias de ligas y clubes de fútbol'],['The Elder Scrolls IV: Oblivion Remastered','Microsoft (Bethesda)','rem','Remasterización de un juego de 2006'],['Call of Duty: Black Ops 6','Microsoft','sec','El del año anterior, que se siguió vendiendo']],
+     st:[['10 de 10','son parte de una saga o de una licencia que ya existía'],['4 de 10','son deportes con licencia: NBA, NFL, universidades y fútbol'],['3 de 10','son Call of Duty o salieron de Bethesda: todos de Microsoft']]},
+    {b:'2026',q:'En 2026, solo uno de los 10 juegos más vendidos es una idea nueva',
+     r:[['Grand Theft Auto VI','Take-Two (Rockstar)','sec','Saga que empezó en 1997'],['NBA 2K27','Take-Two (2K)','lic','Licencia de la NBA'],['Resident Evil Requiem','Capcom','sec','Saga de 1996 · llegó al cine en 2002'],['The Legend of Zelda: Ocarina of Time','Nintendo','rem','Remake de un juego de 1998 · llega al cine en 2027'],['Call of Duty: Modern Warfare 4','Microsoft','sec','Saga que empezó en 2003'],['007 First Light','IO Interactive','ext','James Bond: nació en las novelas de 1953 y el cine'],['MLB The Show 26','Sony','lic','Licencia de la MLB'],['Crimson Desert','Pearl Abyss','new','Idea nueva, la única del top 10'],['Madden NFL 27','EA','lic','Licencia de la NFL'],['Call of Duty: Black Ops II','Microsoft','sec','Juego de 2012 que volvió a vender']],
+     st:[['1 de 10','es una idea nueva: el resto son sagas, licencias o un remake'],['3 de 10','son deportes con licencia: NBA, MLB y NFL'],['2 de 10','ya tienen películas, Resident Evil y 007, y Zelda llega en 2027']]}],
+    nt:'2026: acumulado de enero a noviembre.'},
+   take:'Con presupuestos de US$ 300 M, nadie quiere arriesgar con una idea nueva. Las editoras apuestan a sagas que ya tienen público y a ligas que se renuevan cada año, igual que el cine con sus franquicias. Pero el camino también va al revés: cada vez más ideas nacidas en el videojuego terminan en el cine.'},
+  {id:'l2y',k:'2-5',n:'La pantalla',q:'Hollywood se volcó al videojuego: 2026 tiene más películas de juegos que nunca y casi iguala el récord de taquilla',p:'Recaudación en cines de EE.UU. y Canadá de películas basadas en videojuegos · US$ millones por año · abajo, cuántas películas hubo en cartel',t:'yrs',
+   d:{x:['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'],v:[236,45,159,186,151,70,340,806,167,655,788],c:[6,2,2,2,2,4,3,3,2,6,10],
+     tp:[['The Angry Birds Movie',108],['Resident Evil: The Final Chapter',27],['Rampage',101],['Pokémon Detective Pikachu',144],['Sonic the Hedgehog',146],['Mortal Kombat',42],['Sonic the Hedgehog 2',191],['The Super Mario Bros. Movie',575],['Sonic the Hedgehog 3',152],['A Minecraft Movie',424],['The Super Mario Galaxy Movie',430]],
+     ex:{10:'También Resident Evil: US$ 139 M en EE.UU. y más de US$ 300 M en el mundo.'},
+     st:[['10 películas','basadas en juegos hubo en cartel en 2026, contra 2 por año entre 2017 y 2020'],['US$ 300 M+','recaudó en el mundo Resident Evil (2026), el récord de la saga en cines, con un presupuesto de US$ 75 M']]},
+   take:'Hay más películas y les va mejor, pero no todos los años: cuando no hay un Mario, un Minecraft o un Sonic, la taquilla vuelve a caer, como en 2021 y 2024. 2026 es el primer año en que el éxito no depende de una sola película: además de Mario, Resident Evil se volvió la película más taquillera de su saga.'},
+  {id:'l2p',k:'2-6',n:'Los taquillazos',q:'Y las más grandes son recientes: las tres películas de videojuegos más taquilleras se estrenaron desde 2023',p:'Películas basadas en videojuegos con más recaudación mundial en cines · US$ millones',t:'boss',
+   d:{r:[['The Super Mario Bros. Movie','Nintendo · 2023',1359,C.red,1],['The Super Mario Galaxy Movie','Nintendo · 2026 · superó los US$ 1.000 M',1000,C.red,1],['A Minecraft Movie','Microsoft (Mojang) · 2025',956,C.lime,1],['Sonic the Hedgehog 3','Sega · 2024',490,C.cyan],['Warcraft','Blizzard · 2016',439,C.vio]],
+     st:[['US$ 2.300 M','suma ya Mario en cines con sus dos películas'],['Fallout y The Last of Us','dos series que salieron de juegos y se volvieron éxitos de streaming en Prime Video y HBO'],['2027','se estrena The Legend of Zelda, la próxima apuesta de Nintendo en el cine']]},
+   take:'Durante treinta años, las películas de videojuegos fueron sinónimo de fracaso. Eso cambió: para una industria que ya casi no crea ideas nuevas, sus sagas viejas ahora valen también fuera de la consola.'},
+  {id:'l24',k:'2-7',n:'Jefe final',q:'GTA VI recaudó en un día más que Avatar en toda su carrera en cines',p:'Recaudación de estrenos del entretenimiento · US$ millones',t:'boss',
+   d:{r:[['GTA VI','videojuego · primer día (2026)',3790,C.yel,1],['Avatar','película · toda su carrera en cines',2923,C.pink],['The Eras Tour','Taylor Swift · toda la gira (2023–2024)',2077,C.cyan],['Avengers: Endgame','película · primeros cinco días',1200,C.pink],['GTA V','videojuego · primer día (2013)',800,C.lime]],
+     st:[['32,5 M','copias vendió GTA VI antes de salir'],['US$ 8.000 M','o más espera facturar Take-Two en el año fiscal del lanzamiento, contra US$ 6.720 M el anterior'],['230 M','copias lleva GTA V trece años después: el plan es repetirlo']]},
+   take:'GTA VI es la excepción que confirma la regla: un gigante que ya tenía su público antes de existir. Y el día uno es solo el principio: GTA V lleva trece años facturando gracias a su modo online, y Take-Two espera lo mismo de su sucesor.'}]}];
+
+const OV=[
+ ['1','La más grande','Factura el triple que el cine y la música juntos, y hace años que es así.'],
+ ['2','La clave no es vender juegos','La plata sale del celular y de lo que se compra adentro del juego, no del juego en sí.'],
+ ['3','Crece, pero no para todos','Récord de facturación y 58.000 despidos desde 2022. Cada vez cuesta más sumar jugadores.'],
+ ['4','Gana el que ya ganó','El 86% del tiempo va a juegos viejos, los 10 más vendidos son sagas o licencias y dos de cada tres indies no llegan a US$ 1.000.'],
+ ['5','Del joystick a la pantalla','En 2026 hubo más películas de videojuegos que nunca: Mario, Minecraft y ahora Resident Evil llenan cines.'],
+ ['6','GTA VI, el jefe final','Recaudó en un día más que Avatar en toda su carrera en cines. La excepción que confirma la regla.']];
+
+const SRC={
+ rows:[
+  ['1-1 · La sorpresa','Newzoo (videojuegos), MPA y Gower Street Analytics (cine), IFPI (música grabada)','2017–2025','Dato informado por cada fuente'],
+  ['1-2 · La clave','Newzoo (dispositivos 2026 y PC 2024); Daniel Ahmad, Niko Partners (75%)','2024–2026','Proyección (2026) y estimación'],
+  ['1-3 · El cambio','Informes anuales de Electronic Arts (10-K: live services and other) Take-Two Interactive (recurrent consumer spending) y Ubisoft (player recurring investment)','Años fiscales 2017–2025','Dato informado por las empresas; cálculo propio (%)'],
+  ['1-4 · ¿Sube o baja?','Newzoo, Global Games Market Report (diciembre de 2026)','2017–2026','Dato informado; 2026 es proyección'],
+  ['1-5 · Ficha del personaje','Newzoo; Sensor Tower; Matthew Ball / Epyllion; Jason Schreier (Bloomberg)','2025–2026','Datos y estimaciones de cada fuente'],
+  ['1-6 · El costo','ASGC Games Industry Layoffs Tracker (Amir Satvat); GDC State of the Game Industry (noviembre de 2026)','2022–2026','Recuento de casos públicos; 2026 es proyección'],
+  ['2-1 · El rival','Matthew Ball / Epyllion (Steam); Circana, Mat Piscatella (consolas en EE.UU.)','2024–2025','Dato observado'],
+  ['2-2 · Los gigantes','Sony (ventas de Spider-Man 2 y pérdida por Marathon); filtración de Insomniac; Kotaku y AV Club (Concord); Remedy y analistas finlandeses (Alan Wake 2); China News Service y GamesRadar (Black Myth: Wukong); PLAION y Daniel Vávra (Kingdom Come: Deliverance II); Sandfall (Clair Obscur); Pocketpair (Palworld); IO Interactive y DR (007 First Light); Capcom (Resident Evil Requiem); Alinea Analytics (Astro Bot); Sony y Sucker Punch (Ghost of Yōtei); Warner Bros. Discovery (Suicide Squad)','2023–2026','Ventas informadas por las empresas o estimadas por Alinea Analytics; presupuestos filtrados o estimados por la prensa'],,
+  ['2-3 · Los chicos','Gamalytic (estimación sobre lanzamientos de 2025); GameDiscoverCo; Alinea Analytics; Team Cherry','2025','Estimación'],
+  ['2-4 · Las ideas','Circana (los juegos más vendidos en EE.UU., en dólares: año 2025 y 2026 de enero a noviembre)','2025–2026','Dato observado; clasificación propia'],
+  ['2-5 · La pantalla','The Numbers (películas basadas en videojuegos: recaudación en EE.UU. y Canadá y cantidad en cartel por año); Sony, Deadline y Koimoi (Resident Evil, 2026)','2016–2026','Dato observado; 2026 acumulado del año'],
+  ['2-6 · Los taquillazos','The Numbers (recaudación mundial); Universal y prensa especializada (The Super Mario Galaxy Movie)','2016–2026','Dato informado'],
+  ['2-7 · Jefe final','Take-Two y Rockstar (GTA VI y GTA V); Box Office Mojo (Avatar, Avengers: Endgame); Pollstar (The Eras Tour)','2009–2026','Dato informado por las empresas']],
+ notes:[
+  'Las tres industrias no se miden igual. Newzoo cuenta lo que los consumidores gastan en juegos (compras, compras dentro del juego y suscripciones), sin consolas ni publicidad. El cine es la venta de entradas en salas, sin streaming ni alquiler. La música es lo que cobran las discográficas, sin recitales. La comparación sirve para ver escalas, no para medir quién gana más plata neta.',
+  'Newzoo revisa sus cifras todos los años. Se usa el último valor publicado para cada año disponible en sus informes; puede diferir de lo que se publicó en su momento.',
+  'Los porcentajes de la grilla de dispositivos se redondearon para sumar 100. El gráfico de Steam toma el 14% de horas en juegos de 2025 y que la mitad de ese tiempo fue para cuatro títulos.',
+  'Despidos: recuento de casos públicos del tracker de Amir Satvat; 2022 y 2023 provienen del tracker público que usaba antes. 2026 es su proyección a fin de año.',
+  'Presupuestos: las empresas casi nunca los publican. El de Spider-Man 2 salió de una filtración de Insomniac; el de Concord es el acuerdo de desarrollo informado por Kotaku; los de Black Myth: Wukong, Kingdom Come: Deliverance II y Alan Wake 2 son estimaciones de prensa o analistas (el de Alan Wake 2 incluye marketing). Clair Obscur y Palworld: los estudios dijeron que costaron menos de US$ 10 M y de ¥1.000 M. Se muestran en escala logarítmica para que entren juegos de US$ 7 M y de US$ 300 M en el mismo gráfico. Las ventas son el último dato público de cada juego, así que no corresponden al mismo momento de su vida comercial.',
+  'El cambio: EA informa “live services and other” (compras dentro del juego, expansiones, suscripciones y publicidad) y Take-Two, “recurrent consumer spending” (moneda virtual, contenido adicional y compras dentro del juego), ambos como parte de su facturación según normas contables. El salto de EA entre 2018 y 2020 también refleja un cambio en la norma contable de 2019. Desde 2022 Take-Two incluye a Zynga, que hace juegos de celular, y eso eleva su porcentaje. Ubisoft informa “player recurring investment” (objetos digitales, DLC, pases de temporada, suscripciones y publicidad) sobre sus net bookings, que no son lo mismo que la facturación contable; se usan sus años fiscales con dato anual publicado. Rockstar y 2K son parte de Take-Two. Los años sin dato se dejan vacíos.',
+  'GTA VI: US$ 3.790 M es la estimación de Take-Two de lo que gastaron los compradores el primer día (venta al público), no lo que cobra la empresa. Avatar y Endgame son recaudación bruta en cines; The Eras Tour, recaudación bruta de la gira. Se comparan como escala de cada estreno.',
+  'Cálculos propios: cocientes (×), sumas y porcentajes. Montos en dólares nominales de cada año.']};
+
+function tiles(el,d){if(d.st)el.insertAdjacentHTML('beforeend','<div class="st">'+d.st.map(t=>`<div><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>`).join('')+'</div>')}
+function tipAt(f,tip,x,y,h){tip.innerHTML=h;tip.style.opacity=1;const W=f.clientWidth,tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(x-tw/2,0),W-tw)+'px';tip.style.top=Math.max(y-tip.offsetHeight-12,0)+'px'}
+
+const R={
+/* barras que cambian con el año */
+race(el,d){
+  const n=d.yrs.length,mx=Math.max(...d.r.flatMap(r=>r[3]));
+  el.insertAdjacentHTML('beforeend',`<div class="yr"><label for="yr1">AÑO</label><input type="range" id="yr1" min="0" max="${n-1}" value="${n-1}" step="1" aria-label="Año"><output>${d.yrs[n-1]}</output><button class="btn" type="button" id="play1">▶ PLAY</button></div><div class="hb">`+d.r.map(r=>`<div class="hb-r"><div class="hb-n">${esc(r[0])}<small>${esc(r[1])}</small></div><div class="hb-t"><i class="hb-f" style="background:${r[2]}"></i><span class="hb-v" data-c="${r[2]}" style="color:${r[2]}"></span></div></div>`).join('')+`<div class="hb-r"><div class="hb-n" style="color:var(--mut)">Cine + música</div><div class="hb-t"><i class="hb-f" style="background:repeating-linear-gradient(90deg,var(--pink) 0 50%,var(--cyan) 50% 100%);opacity:.45"></i><span class="hb-v" data-c="var(--ink)" style="color:var(--ink)"></span></div></div></div><p class="x1" style="margin:14px 0 0;font:11px var(--px);color:var(--yel)"></p>`);
+  const s=el.querySelector('input'),o=el.querySelector('output'),rows=el.querySelectorAll('.hb-r'),x1=el.querySelector('.x1');
+  const draw=i=>{o.textContent=d.yrs[i];const vals=d.r.map(r=>r[3][i]);vals.push(vals[1]+vals[2]);
+    rows.forEach((row,k)=>{const v=vals[k],w=v/mx*100,f=row.querySelector('.hb-f'),t=row.querySelector('.hb-v');f.style.width=w+'%';t.textContent='US$ '+num(v,1);if(w>70){t.style.left='auto';t.style.right=`calc(${100-w}% + 10px)`;t.style.color='#000'}else{t.style.right='auto';t.style.left=`calc(${w}% + 10px)`;t.style.color=t.dataset.c}});
+    x1.textContent='VIDEOJUEGOS = ×'+num(vals[0]/vals[3],1)+' CINE + MÚSICA'};
+  s.oninput=()=>draw(+s.value);
+  const pb=el.querySelector('#play1');let tm=null;
+  pb.onclick=()=>{if(tm){clearInterval(tm);tm=null;pb.textContent='▶ PLAY';return}let i=0;s.value=0;draw(0);pb.textContent='■ STOP';tm=setInterval(()=>{i++;if(i>=n){clearInterval(tm);tm=null;pb.textContent='▶ PLAY';return}s.value=i;draw(i)},900)};
+  el._show=()=>draw(+s.value);tiles(el,d)},
+/* grilla de 100 pixeles */
+grid(el,d){
+  const multi=d.views.length>1;
+  el.insertAdjacentHTML('beforeend',(multi?'<div class="ctl">'+d.views.map((v,i)=>`<button type="button" class="btn${i?'':' on'}" data-i="${i}" aria-pressed="${!i}">${esc(v.b)}</button>`).join('')+'</div>':'')+'<div class="gw"><div><div class="g100">'+'<i></i>'.repeat(100)+'</div><p class="gcap" style="font-size:12px;color:var(--dim);margin:10px 0 0"></p></div><div class="gl"></div></div>');
+  const cells=[...el.querySelectorAll('.g100 i')],gl=el.querySelector('.gl'),cap=el.querySelector('.gcap');let cur=0;
+  const draw=vi=>{cur=vi;const v=d.views[vi];let k=0;const owner=[];v.c.forEach((c,ci)=>{for(let j=0;j<c[1];j++)owner[k++]=ci});
+    cells.forEach((c,i)=>{c.style.background=owner[i]!=null?v.c[owner[i]][2]:'var(--surf2)';c.dataset.c=owner[i];c.style.transitionDelay=(i*6)+'ms'});
+    gl.innerHTML=v.c.map((c,ci)=>`<div data-c="${ci}"><i style="background:${c[2]}"></i><span>${esc(c[0])}<small>${esc(c[3])}</small></span><b style="color:${c[2]}">${c[1]}%</b></div>`).join('');cap.textContent=v.cap};
+  const hl=ci=>{cells.forEach(c=>c.classList.toggle('hl',ci!=null&&c.dataset.c==ci));gl.querySelectorAll('div').forEach(x=>x.classList.toggle('hl',x.dataset.c==ci))};
+  el.addEventListener('pointerover',e=>{const t=e.target.closest('[data-c]');hl(t?t.dataset.c:null)});el.addEventListener('pointerleave',()=>hl(null));
+  if(multi)el.querySelector('.ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('.ctl .btn').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw(+b.dataset.i)};
+  cells.forEach(c=>c.style.background='var(--surf2)');el._show=()=>draw(cur);tiles(el,d)},
+/* línea con hitos */
+line(el,d){
+  const f=document.createElement('div');f.className='fig';f.style.height='400px';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','100%');s.setAttribute('height','100%');const tip=document.createElement('div');tip.className='tip';f.append(s,tip);el.append(f);
+  const n=d.x.length;
+  const draw=()=>{const Wd=f.clientWidth,H=f.clientHeight,sm=Wd<560,m={l:44,r:sm?14:30,t:sm?40:78,b:30},top=250,X=i=>m.l+i*(Wd-m.l-m.r)/(n-1),Y=v=>m.t+(H-m.t-m.b)*(1-v/top);let g='';
+    for(let v=0;v<=top;v+=50)g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+    g+=`<rect x="${X(4)}" y="${m.t-8}" width="${X(7)-X(4)}" height="${H-m.b-m.t+8}" fill="var(--yel)" opacity=".06"/>`;
+    const pts=d.v.slice(0,n-1).map((v,i)=>[X(i),Y(v)]);
+    let step='M'+pts[0][0]+','+pts[0][1];for(let i=1;i<pts.length;i++)step+=`H${pts[i][0]}V${pts[i][1]}`;
+    g+=`<path d="${step}H${X(n-2)}V${Y(0)}H${X(0)}Z" fill="var(--lime)" opacity=".08"/><path d="${step}" fill="none" stroke="var(--lime)" stroke-width="4"/>`;
+    g+=`<path d="M${X(n-2)},${Y(d.v[n-2])}H${X(n-1)}V${Y(d.v[n-1])}" fill="none" stroke="var(--lime)" stroke-width="3" stroke-dasharray="6 6"/>`;
+    d.v.forEach((v,i)=>g+=`<rect x="${X(i)-5}" y="${Y(v)-5}" width="10" height="10" fill="${i===n-1?'var(--bg)':'var(--lime)'}" stroke="var(--lime)" stroke-width="2"/>`);
+    d.x.forEach((x,i)=>{if(sm&&i%2&&i!==n-1)return;g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(sm?"'"+x.slice(2):x)}</text>`});
+    d.ev.forEach((e,k)=>{const x=X(e[0]),y=Y(d.v[e[0]]),ty=sm?m.t-28:m.t-60+(k%2)*28,an=k===d.ev.length-1?'end':'middle',dx=an==='end'?6:0;
+      g+=`<line x1="${x}" x2="${x}" y1="${ty+(sm?10:20)}" y2="${y-10}" stroke="var(--dim)" stroke-dasharray="2 3"/>`;
+      g+=sm?`<rect x="${x-9}" y="${ty-9}" width="18" height="18" fill="var(--bg)" stroke="var(--yel)" stroke-width="2"/><text x="${x}" y="${ty+4}" text-anchor="middle" style="font:9px var(--px);fill:var(--yel)">${k+1}</text>`:`<text x="${x+dx}" y="${ty}" text-anchor="${an}" style="font:9px var(--px);fill:var(--yel)">${esc(e[1].toUpperCase())}</text><text x="${x+dx}" y="${ty+15}" text-anchor="${an}">${esc(e[2])}</text>`});
+    s.innerHTML=g;
+    s.onpointermove=ev=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-r.left-m.l)/((Wd-m.l-m.r)/(n-1)))));const e=d.ev.find(z=>z[0]===i);tipAt(f,tip,X(i),Y(d.v[i]),'<b>'+esc(d.x[i]+(i===n-1?' · proyección':''))+'</b>US$ '+num(d.v[i],1)+' mil M'+(e?'<br>'+esc(e[1]+': '+e[2]):''))};
+    s.onpointerleave=()=>tip.style.opacity=0};
+  new ResizeObserver(draw).observe(f);
+  el.insertAdjacentHTML('beforeend','<ol class="evl" style="display:none;margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--mut)">'+d.ev.map(e=>`<li><b style="color:var(--ink)">${esc(e[1])}</b> · ${esc(e[2])}</li>`).join('')+'</ol>');
+  const mq=matchMedia('(max-width:559px)'),ap=()=>el.querySelector('.evl').style.display=mq.matches?'block':'none';ap();mq.addEventListener('change',ap);
+  tiles(el,d)},
+
+/* dos líneas con huecos */
+ln2(el,d){
+  el.insertAdjacentHTML('beforeend','<div class="lg">'+d.s.map(o=>`<span><i style="background:${o[2]}"></i>${esc(o[0])} · <span style="color:var(--dim)">${esc(o[1])}</span></span>`).join('')+'</div>');
+  const f=document.createElement('div');f.className='fig';f.style.height='340px';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','100%');s.setAttribute('height','100%');const tip=document.createElement('div');tip.className='tip';f.append(s,tip);el.append(f);
+  const n=d.x.length;
+  const draw=()=>{const Wd=f.clientWidth,H=f.clientHeight,sm=Wd<560,m={l:44,r:sm?40:70,t:20,b:30},X=i=>m.l+i*(Wd-m.l-m.r)/(n-1),Y=v=>m.t+(H-m.t-m.b)*(1-v/100);let g='';
+    for(let v=0;v<=100;v+=25)g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
+    g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--yel)" stroke-opacity=".5"/><text x="${Wd-m.r+6}" y="${Y(50)+4}" style="font:8px var(--px);fill:var(--yel)">${sm?'':'MITAD'}</text>`;
+    d.s.forEach(o=>{const pts=o[3].map((v,i)=>v==null?null:[X(i),Y(v),v,i]).filter(Boolean);
+      g+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${o[2]}" stroke-width="4"/>`;
+      pts.forEach(p=>g+=`<rect x="${p[0]-6}" y="${p[1]-6}" width="12" height="12" fill="${o[2]}" stroke="#000" stroke-width="2"/>`);
+      const a=pts[0],z=pts[pts.length-1];g+=`<text x="${a[0]}" y="${a[1]+(o[0]==='EA'?-14:24)}" text-anchor="middle" class="big" style="fill:${o[2]}">${a[2]}%</text><text x="${z[0]+10}" y="${z[1]+({EA:16,'Take-Two':-6,Ubisoft:5})[o[0]]}" class="big" style="fill:${o[2]}">${z[2]}%</text>`});
+    d.x.forEach((x,i)=>{if(sm&&i%2)return;g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(sm?"'"+x.slice(2):x)}</text>`});
+    s.innerHTML=g;
+    s.onpointermove=ev=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-r.left-m.l)/((Wd-m.l-m.r)/(n-1)))));const L=d.s.filter(o=>o[3][i]!=null);if(!L.length){tip.style.opacity=0;return}tipAt(f,tip,X(i),Y(Math.max(...L.map(o=>o[3][i]))),'<b>Año fiscal '+d.x[i]+'</b>'+L.map(o=>esc(o[0]+': '+o[3][i]+'%')).join('<br>'))};
+    s.onpointerleave=()=>tip.style.opacity=0};
+  new ResizeObserver(draw).observe(f);tiles(el,d)},
+/* cuadrante presupuesto vs copias */
+quad(el,d){
+  const Q=[['CARO Y VENDIÓ','var(--lime)'],['CARO Y NO VENDIÓ','var(--red)'],['BARATO Y VENDIÓ','var(--yel)'],['BARATO Y NO EXPLOTÓ','var(--mut)']];
+  const f=document.createElement('div');f.className='fig';f.style.height='460px';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','100%');s.setAttribute('height','100%');const tip=document.createElement('div');tip.className='tip';f.append(s,tip);el.append(f);
+  const qc=r=>r[2]>=d.bx?(r[3]>=d.by?0:1):(r[3]>=d.by?2:3),L=Math.log10;
+  const draw=()=>{const Wd=f.clientWidth,H=f.clientHeight,sm=Wd<560,m={l:50,r:sm?10:20,t:14,b:44},x0=L(4),x1=L(600),y0=L(0.01),y1=L(60),X=v=>m.l+(Wd-m.l-m.r)*(L(v)-x0)/(x1-x0),Y=v=>m.t+(H-m.t-m.b)*(1-(L(v)-y0)/(y1-y0));let g='';
+    const bx=X(d.bx),by=Y(d.by);
+    [[bx,m.t,Wd-m.r-bx,by-m.t,0],[bx,by,Wd-m.r-bx,H-m.b-by,1],[m.l,m.t,bx-m.l,by-m.t,2],[m.l,by,bx-m.l,H-m.b-by,3]].forEach(q=>{g+=`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="${Q[q[4]][1]}" opacity=".06"/>`;
+      const tx=q[4]%2===0?q[1]+18:q[1]+q[3]-10,al=q[4]<2?'end':'start',xx=q[4]<2?q[0]+q[2]-8:q[0]+8;g+=`<text x="${xx}" y="${tx}" text-anchor="${al}" style="font:${sm?7:9}px var(--px);fill:${Q[q[4]][1]}">${Q[q[4]][0]}</text>`});
+    [5,10,50,100,300].forEach(v=>g+=`<text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${v}</text>`);
+    g+=`<text x="${(m.l+Wd-m.r)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--dim)">Presupuesto (US$ millones)</text>`;
+    [0.01,0.1,1,10].forEach(v=>g+=`<text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v<1?num(v,v<.1?2:1):v}</text>`);
+    g+=`<text transform="translate(12 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--dim)">Copias (millones)</text>`;
+    g+=`<line x1="${bx}" x2="${bx}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${Wd-m.r}" y1="${by}" y2="${by}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/>`;
+    d.r.forEach((r,i)=>{const x=X(r[2]),y=Y(r[3]),c=Q[qc(r)][1],L=r[6]||{},left=L.s?L.s==='l':x>Wd*.62;
+      g+=`<g data-i="${i}" style="cursor:pointer"><rect x="${x-8}" y="${y-8}" width="16" height="16" fill="${r[5]?'var(--bg)':c}" stroke="${c}" stroke-width="3"/>${sm?`<text x="${x}" y="${y+4}" text-anchor="middle" style="font:8px var(--px);fill:${r[5]?c:'#000'}">${i+1}</text>`:`<text x="${left?x-14:x+14}" y="${y+4+(L.dy||0)}" text-anchor="${left?'end':'start'}" class="big" style="font-size:12.5px">${esc(r[0])}</text>`}</g>`});
+    s.innerHTML=g;
+    s.querySelectorAll('g[data-i]').forEach(n=>{const show=()=>{const r=d.r[+n.dataset.i];tipAt(f,tip,X(r[2]),Y(r[3]),'<b>'+esc(r[0]+' · '+r[1])+'</b>Presupuesto: '+(r[2]<=10?'menos de ':'≈ ')+'US$ '+num(r[2])+' M<br>'+(r[5]?'Jugadores: ':'Copias: ')+num(r[3],r[3]<1?3:0)+' M<br>'+esc(r[4]))};n.onpointerenter=show;n.onclick=show});
+    s.onpointerleave=()=>tip.style.opacity=0};
+  new ResizeObserver(draw).observe(f);
+  el.insertAdjacentHTML('beforeend','<ol class="qlg">'+d.r.map((r,i)=>`<li><b style="color:${Q[qc(r)][1]}">${i+1}</b>${esc(r[0].replace('Marvel’s ',''))}</li>`).join('')+'</ol>');
+  el.insertAdjacentHTML('beforeend','<p style="font-size:12px;color:var(--dim);margin:6px 0 0">Las líneas punteadas marcan US$ 100 M de presupuesto y 5 M de copias. El cuadrado vacío es Palworld, que informa jugadores y no copias. Las ventas son el último dato público de cada juego, así que los de 2026 llevan menos tiempo a la venta. No están GTA VI, Battlefield 6, Monster Hunter Wilds ni Baldur’s Gate 3 porque no hay presupuesto público. Tocá cada juego para ver el detalle.</p>');tiles(el,d)},
+/* top 10 por origen */
+ips(el,d){
+  const T={sec:['SAGA','var(--lime)','Saga creada para el videojuego'],lic:['LICENCIA','var(--cyan)','Licencia deportiva'],ext:['LICENCIA','var(--vio)','Viene de libros o películas'],rem:['REMAKE','var(--yel)','Remake o remasterización'],new:['NUEVA','var(--ink)','Idea nueva']};
+  const art=el.closest('.lv'),h=art.querySelector('h3');
+  el.insertAdjacentHTML('beforeend','<div class="ctl">'+d.views.map((v,i)=>`<button type="button" class="btn${i?'':' on'}" data-i="${i}" aria-pressed="${!i}">${esc(v.b)}</button>`).join('')+'</div><div class="lg"></div><ol class="ip"></ol><p class="ipn" style="font-size:12px;color:var(--dim);margin:6px 0 0"></p><div class="ipt"></div>');
+  const lg=el.querySelector('.lg'),ol=el.querySelector('.ip'),tl=el.querySelector('.ipt'),nt=el.querySelector('.ipn');
+  const draw=k=>{const v=d.views[k],used=[...new Set(v.r.map(r=>r[2]))];
+    h.textContent=v.q;
+    lg.innerHTML=Object.keys(T).filter(t=>used.includes(t)).map(t=>`<span><i style="background:${T[t][1]}"></i>${T[t][2]}</span>`).join('')+'<span><i style="background:var(--pink)"></i>También en el cine</span>';
+    ol.innerHTML=v.r.map((r,i)=>{const t=T[r[2]],film=/cine/.test(r[3]);return `<li style="--c:${t[1]}"><b>${String(i+1).padStart(2,'0')}</b><div><strong>${esc(r[0])}</strong><small>${esc(r[1])}</small></div><span class="ch" style="color:${t[1]};border-color:${t[1]}">${t[0]}</span><em${film?' class="film"':''}>${esc(r[3])}</em></li>`}).join('');
+    nt.textContent=k?d.nt:'';
+    tl.innerHTML='';tiles(tl,{st:v.st});
+    ol.querySelectorAll('li').forEach((l,i)=>setTimeout(()=>l.classList.add('on'),i*60))};
+  el.querySelector('.ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('.ctl .btn').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw(+b.dataset.i)};
+  draw(0);el._show=()=>{}},
+/* ficha de personaje */
+sheet(el,d){
+  const col=(a,c)=>a.map(x=>`<div class="sk"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('');
+  el.insertAdjacentHTML('beforeend',`<div class="sheet"><div class="bf"><h4>▲ FORTALEZAS</h4>${col(d.bf)}</div><div class="db"><h4>▼ DEBILIDADES</h4>${col(d.db)}</div></div>`)},
+/* columnas */
+cols(el,d){
+  const f=document.createElement('div');f.className='fig';f.style.height='320px';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','100%');s.setAttribute('height','100%');const tip=document.createElement('div');tip.className='tip';f.append(s,tip);el.append(f);
+  const n=d.x.length,top=18000;
+  const draw=()=>{const Wd=f.clientWidth,H=f.clientHeight,m={l:54,r:8,t:26,b:30},bw=(Wd-m.l-m.r)/n,Y=v=>m.t+(H-m.t-m.b)*(1-v/top);let g='';
+    for(let v=0;v<=top;v+=5000)g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${num(v)}</text>`;
+    d.v.forEach((v,i)=>{const x=m.l+i*bw+bw*.2,w=bw*.6,pr=d.pr&&i===n-1,hi=v===Math.max(...d.v);
+      const blocks=Math.round((Y(0)-Y(v))/12);for(let b=0;b<blocks;b++)g+=`<rect x="${x}" y="${Y(0)-(b+1)*12+2}" width="${w}" height="10" fill="${pr?'none':hi?'var(--red)':'var(--pink)'}" ${pr?'stroke="var(--pink)" stroke-dasharray="3 3"':''} opacity="${hi||pr?1:.7}"/>`;
+      g+=`<text x="${x+w/2}" y="${Y(v)-9}" text-anchor="middle" class="big">${num(v)}${pr?'*':''}</text><text x="${x+w/2}" y="${H-8}" text-anchor="middle">${Wd<520?"'"+d.x[i].slice(2):d.x[i]}${pr?(Wd<520?'*':' (proy.)'):''}</text>`});
+    s.innerHTML=g};
+  new ResizeObserver(draw).observe(f);
+  el.insertAdjacentHTML('beforeend','<p style="font-size:12px;color:var(--dim);margin:6px 0 0">* Proyección a fin de año del tracker de Amir Satvat.</p>');if(d.why)el.insertAdjacentHTML('beforeend','<h4 class="why-h">▼ ¿POR QUÉ DESPIDEN SI GANAN MÁS?</h4><div class="why">'+d.why.map((w,i)=>`<div><b>${i+1}</b><h5>${esc(w[0])}</h5><p>${esc(w[1])}</p></div>`).join('')+'</div>');tiles(el,d)},
+/* películas por año */
+yrs(el,d){
+  const f=document.createElement('div');f.className='fig';f.style.height='330px';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','100%');s.setAttribute('height','100%');const tip=document.createElement('div');tip.className='tip';f.append(s,tip);el.append(f);
+  const n=d.x.length,top=900,mx=Math.max(...d.v);
+  const draw=()=>{const Wd=f.clientWidth,H=f.clientHeight,sm=Wd<520,m={l:sm?40:48,r:6,t:24,b:52},bw=(Wd-m.l-m.r)/n,Y=v=>m.t+(H-m.t-m.b)*(1-v/top);let g='';
+    for(let v=0;v<=top;v+=300)g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${num(v)}</text>`;
+    d.v.forEach((v,i)=>{const x=m.l+i*bw+bw*.18,w=bw*.64,last=i===n-1,hi=v===mx,c=last?'var(--lime)':hi?'var(--yel)':'var(--cyan)';
+      g+=`<g data-i="${i}" style="cursor:pointer"><rect x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`;
+      const blocks=Math.max(1,Math.round((Y(0)-Y(v))/10));for(let b=0;b<blocks;b++)g+=`<rect x="${x}" y="${Y(0)-(b+1)*10+2}" width="${w}" height="8" fill="${c}" opacity="${last||hi?1:.6}"/>`;
+      g+=`<text x="${x+w/2}" y="${Y(v)-8}" text-anchor="middle" class="big" style="font-size:${sm?9.5:12.5}px">${num(v)}</text><text x="${x+w/2}" y="${H-m.b+16}" text-anchor="middle">${sm?"'"+d.x[i].slice(2):d.x[i]}</text><text x="${x+w/2}" y="${H-m.b+36}" text-anchor="middle" style="font:600 ${sm?11:13}px var(--bd,inherit);fill:${d.c[i]>=6?'var(--pink)':'var(--mut)'}">${d.c[i]}</text></g>`});
+    g+=`<text x="${m.l-8}" y="${H-m.b+36}" text-anchor="end" style="font:${sm?6:7}px var(--px);fill:var(--pink)">PELIS</text>`;
+    s.innerHTML=g;
+    s.querySelectorAll('g[data-i]').forEach(nd=>{const show=()=>{const i=+nd.dataset.i,t=d.tp[i],x=m.l+i*bw+bw/2;tipAt(f,tip,x,Y(d.v[i]),'<b>'+d.x[i]+' · '+d.c[i]+' películas</b>Total: US$ '+num(d.v[i])+' M<br>La más vista: '+esc(t[0])+' (US$ '+num(t[1])+' M)'+(d.ex[i]?'<br>'+esc(d.ex[i]):''))};nd.onpointerenter=show;nd.onclick=show});
+    s.onpointerleave=()=>tip.style.opacity=0};
+  new ResizeObserver(draw).observe(f);
+  el.insertAdjacentHTML('beforeend','<p style="font-size:12px;color:var(--dim);margin:6px 0 0">2026: acumulado del año, todavía en curso. En amarillo, el récord (2023). Tocá cada año para ver la película más vista.</p>');tiles(el,d)},
+/* presupuestos */
+budget(el,d){
+  const mx=Math.max(...d.r.map(r=>r[2])),col=['var(--red)','var(--lime)','var(--mut)'];
+  el.insertAdjacentHTML('beforeend','<div class="bd">'+d.r.map(r=>{const w=Math.max(r[2]/mx*100,1.2),c=col[r[3]];return `<div class="bd-r"><div class="bd-n">${esc(r[0])}<small>${esc(r[1])}</small></div><div class="bd-t"><i style="width:0;background:${c};transition:width .9s steps(20)" data-w="${w}"></i><span style="${w>70?`right:calc(${100-w}% + 8px);color:#000`:`left:calc(${w}% + 8px);color:${c}`}">${r[2]<20?'&lt; ':''}US$ ${num(r[2])} M${r[0]==='Concord'?' +':''}</span></div><div class="bd-o" style="border-color:${c}"><b style="color:${c}">${esc(r[4])}</b>${esc(r[5])}</div></div>`}).join('')+'</div>');
+  el._show=()=>el.querySelectorAll('.bd-t i').forEach(i=>i.style.width=i.dataset.w+'%');tiles(el,d)},
+/* jefe final */
+boss(el,d){
+  const mx=Math.max(...d.r.map(r=>r[2]));
+  el.insertAdjacentHTML('beforeend','<div class="boss">'+d.r.map(r=>`<div class="bs-r${r[4]?' me':''}"><div class="bs-n">${esc(r[0])}<small>${esc(r[1])}</small></div><div class="bs-t"><i style="background:repeating-linear-gradient(90deg,${r[3]} 0 12px,color-mix(in srgb,${r[3]} 70%,#000) 12px 14px)" data-w="${r[2]/mx*100}"></i><span${r[2]/mx>.8?' class="in"':''}>US$ ${num(r[2])} M</span></div></div>`).join('')+'</div>');
+  el._show=()=>el.querySelectorAll('.bs-t i').forEach(i=>i.style.width=i.dataset.w+'%');tiles(el,d)}
+};
+
+/* ====== RENDER ====== */
+document.getElementById('hud').innerHTML=HUD.map(h=>`<div class="hd"><div class="l">${esc(h.l)}</div><div class="v">${esc(h.v)}</div><div class="d">${esc(h.d)}</div></div>`).join('');
+const G=document.getElementById('game');
+W.forEach(w=>{
+  G.insertAdjacentHTML('beforeend',`<div class="world"><span>${esc(w.w)}</span><div><h2>${esc(w.t)}</h2><p>${esc(w.s)}</p></div></div>`);
+  w.lv.forEach(l=>{G.insertAdjacentHTML('beforeend',`<article class="lv" id="${l.id}" data-k="${l.k}"><div class="lv-k"><b>${esc(l.k)}</b>${esc(l.n.toUpperCase())}</div><h3>${esc(l.q)}</h3><div class="p">${esc(l.p)}</div><div class="body"></div><p class="take">${esc(l.take)}</p></article>`);
+    R[l.t](document.querySelector('#'+l.id+' .body'),l.d)});
+});
+document.getElementById('ovg').innerHTML=OV.map(o=>`<div><b>${esc(o[0])}</b><h4>${esc(o[1])}</h4><p>${esc(o[2])}</p></div>`).join('');
+document.getElementById('srcb').innerHTML='<div class="tw"><table><thead><tr><th>Nivel</th><th>Fuente</th><th>Período</th><th>Tipo de dato</th></tr></thead><tbody>'+SRC.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p style="margin:18px 0 8px;color:var(--ink);font-weight:600">Notas</p><ul>'+SRC.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>';
+
+/* aparecer al hacer scroll + barra de experiencia */
+const lvs=[...document.querySelectorAll('.lv')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('.body');if(b&&b._show&&!b._done){b._done=1;setTimeout(b._show,250)}io.unobserve(e.target)}}),{threshold:.18});
+lvs.forEach(l=>io.observe(l));
+const xpb=document.getElementById('xpb'),xpl=document.getElementById('xpl');
+const onS=()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);xpb.style.width=Math.min(100,p*100)+'%';let cur='0-0';lvs.forEach(l=>{if(l.getBoundingClientRect().top<innerHeight*.5)cur=l.dataset.k});xpl.textContent='LV '+cur};
+addEventListener('scroll',onS,{passive:true});onS();
+document.querySelector('.cont').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
+</script>
+</body>
+</html>
