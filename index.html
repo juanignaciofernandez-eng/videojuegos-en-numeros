@@ -218,7 +218,7 @@ const num=(v,d=0)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFrac
 const HUD=[
  {l:'Mercado mundial · 2026',v:'US$ 216.900 M',d:'Récord: +7,6% (Newzoo, proyección)'},
  {l:'Jugadores',v:'3.700 M',d:'Casi la mitad del planeta'},
- {l:'GTA VI · primer día',v:'US$ 3.790 M',d:'El mayor estreno del entretenimiento'},
+ {l:'GTA VI · lanzamiento, con preventa',v:'US$ 3.790 M',d:'El mayor estreno del entretenimiento'},
  {l:'Despidos 2022–2026',v:'≈ 58.000',d:'El peor año fue 2024: 15.631'}];
 
 /* ====== NIVELES ====== */
@@ -249,10 +249,10 @@ const W=[
      ev:[[3,'Pandemia','+17% en un año'],[5,'Tres años planos','entre US$ 180.000 y 184.000 M'],[8,'Récord','pasa los US$ 200.000 M'],[9,'GTA VI','+7,6% proyectado']],
      st:[['4,4% → 3,2%','crecimiento anual de la cantidad de jugadores: en 2026 y en promedio hasta 2029'],['52%','del gasto mundial está en solo dos países: China y EE.UU.']]},
    take:'Entre 2021 y 2024 el mercado no creció, y descontando la inflación se achicó. El salto de 2025 vino de pocos lados: China, Roblox y lanzamientos puntuales. Para adelante, Newzoo espera que crezca menos, porque cada vez quedan menos jugadores nuevos por sumar.'},
-  {id:'l14',k:'1-5',n:'Ficha del personaje',q:'Crece en Latinoamérica y en Roblox, pero en el celular llega menos gente nueva y la inversión se va',p:'Fortalezas y debilidades de la industria · último dato disponible',t:'sheet',
+  {id:'l14',k:'1-5',n:'Ficha del personaje',q:'Crece en Latinoamérica y en Roblox, pero cuesta sumar gente nueva: el celular frena, la consola sube y la inversión se va',p:'Fortalezas y debilidades de la industria · último dato disponible',t:'sheet',
    d:{bf:[['+7,9%','crece Latinoamérica en 2026, por encima del promedio mundial','Newzoo, 2026',79],['7,9%','del tiempo de juego en PC y consolas fue para Roblox en 2025, contra 3,3% en 2021','Newzoo, 2025',79]],
-      db:[['−12%','cayeron las descargas de juegos de celular en el primer semestre de 2026','Sensor Tower, 2026',12],['−55%','cayó la inversión privada en estudios en 2025','Matthew Ball / Epyllion, 2025',55]]},
-   take:'Hay lugares donde todavía aparecen jugadores nuevos, como Latinoamérica o Roblox. Pero en el celular, la puerta de entrada de la mayoría, llegan cada vez menos, y los inversores, que hasta 2021 ponían plata en cualquier estudio, ahora la cuidan.'},
+      db:[['−12%','cayeron las descargas de juegos de celular en el primer semestre de 2026','Sensor Tower, 2026',12],['US$ 500','cuesta la Switch 2 desde septiembre de 2026, US$ 50 más que al salir, por la memoria más cara y los aranceles. Sus ventas cayeron 37% en seis meses','Nintendo, 2026',37],['−55%','cayó la inversión privada en estudios en 2025','Matthew Ball / Epyllion, 2025',55]]},
+   take:'Hay lugares donde todavía aparecen jugadores nuevos, como Latinoamérica o Roblox. Pero en el celular, la puerta de entrada de la mayoría, llegan cada vez menos; la consola, la otra puerta, se encareció porque la memoria subió con la demanda de la inteligencia artificial (la PS5 aumentó US$ 150 en un año); y los inversores, que hasta 2021 ponían plata en cualquier estudio, ahora la cuidan.'},
   {id:'l15',k:'1-6',n:'El costo',q:'Ni los años récord frenan los despidos: unos 58.000 desde 2022',p:'Personas despedidas en la industria por año · 2026 es proyección',t:'cols',
    d:{x:['2022','2023','2024','2025','2026'],v:[8500,10500,15631,9197,14259],pr:1,
      why:[['La apuesta de la pandemia','Entre 2017 y 2021 la industria sumó unos 150.000 empleos, contando con que el boom de 2020 iba a durar. No duró: el mercado quedó casi plano hasta 2024.'],['Se terminó la plata barata','Con las tasas de interés en alza desde 2022, los inversores se retiraron: en 2025 la inversión privada en estudios cayó 55%.'],['Cada juego es una apuesta más grande','Con presupuestos de US$ 300 M y años de desarrollo, un solo fracaso alcanza para cerrar un estudio, como pasó con Concord.'],['Terminar un juego y achicar','Se repite un patrón: el estudio lanza un juego grande y después despide al equipo que ya no necesita. Las compras grandes, como la de Activision por Microsoft, sumaron recortes para evitar puestos duplicados.']],
@@ -278,7 +278,7 @@ const W=[
      ['Palworld',2024,7,32,'32 M de jugadores, incluidos los de Game Pass (no son todas copias vendidas). Costó menos de ¥1.000 M según Pocketpair.',1]],
      st:[['US$ 560 M','registró Sony como pérdida por Marathon (2026), el nuevo juego de Bungie'],['US$ 200 M','perdió Warner con Suicide Squad: Kill the Justice League (2024)'],['×15','creció el costo de un gran juego de Sony entre Uncharted 2 (2009, unos US$ 20 M) y Spider-Man 2']]},
    take:'Los grandes estudios gastan cada vez más, pero los éxitos más sorprendentes de estos años salieron de presupuestos chicos. Lo caro sigue pudiendo funcionar, como Spider-Man 2, pero cuando falla se lleva puesto un estudio entero. Es la misma pregunta que se hace el cine con sus blockbusters.'},
-  {id:'l23',k:'2-3',n:'Los chicos',q:'El indie sobrevive, pero solo arriba de todo: dos de cada tres juegos de Steam no llegan a facturar US$ 1.000',p:'De cada 100 juegos lanzados en Steam en 2025, según lo que facturaron',t:'grid',
+  {id:'l23',k:'2-3',n:'Los chicos',q:'El indie sobrevive, pero solo arriba de todo: el 66% de los juegos de Steam no llega a facturar US$ 1.000',p:'% de los juegos lanzados en Steam en 2025, según lo que facturaron',t:'grid',
    d:{views:[{b:'JUEGOS EN STEAM',cap:'Lanzamientos de 2025 · estimación de Gamalytic',c:[['Menos de US$ 1.000',66,C.red,'Ni siquiera recuperan los US$ 100 que cobra Steam por publicar.'],['Entre US$ 1.000 y 100.000',26,C.mut,'Dan para un proyecto chico, no para vivir de esto.'],['Más de US$ 100.000',8,C.lime,'Acá están los que se convierten en noticia.']]}],
      st:[['25%','de lo que facturó Steam en 2025 fue de juegos indie (Alinea Analytics)'],['7 M','copias vendió Hollow Knight: Silksong en tres meses, hecho por un estudio de pocas personas']]},
    take:'En 2025 salieron más de 20.000 juegos en Steam, un récord. Casi la mitad vendió menos de 100 copias. Pero arriba de todo, Hollow Knight: Silksong y Schedule I quedaron entre los más vendidos del año junto a Elden Ring Nightreign y Battlefield 6, sin una editorial grande atrás.'},
@@ -302,18 +302,18 @@ const W=[
    d:{r:[['The Super Mario Bros. Movie','Nintendo · 2023',1359,C.red,1],['The Super Mario Galaxy Movie','Nintendo · 2026 · superó los US$ 1.000 M',1000,C.red,1],['A Minecraft Movie','Microsoft (Mojang) · 2025',956,C.lime,1],['Sonic the Hedgehog 3','Sega · 2024',490,C.cyan],['Warcraft','Blizzard · 2016',439,C.vio]],
      st:[['US$ 2.300 M','suma ya Mario en cines con sus dos películas'],['Fallout y The Last of Us','dos series que salieron de juegos y se volvieron éxitos de streaming en Prime Video y HBO'],['2027','se estrena The Legend of Zelda, la próxima apuesta de Nintendo en el cine']]},
    take:'Durante treinta años, las películas de videojuegos fueron sinónimo de fracaso. Eso cambió: para una industria que ya casi no crea ideas nuevas, sus sagas viejas ahora valen también fuera de la consola.'},
-  {id:'l24',k:'2-7',n:'Jefe final',q:'GTA VI recaudó en un día más que Avatar en toda su carrera en cines',p:'Recaudación de estrenos del entretenimiento · US$ millones',t:'boss',
-   d:{r:[['GTA VI','videojuego · primer día (2026)',3790,C.yel,1],['Avatar','película · toda su carrera en cines',2923,C.pink],['The Eras Tour','Taylor Swift · toda la gira (2023–2024)',2077,C.cyan],['Avengers: Endgame','película · primeros cinco días',1200,C.pink],['GTA V','videojuego · primer día (2013)',800,C.lime]],
+  {id:'l24',k:'2-7',n:'Jefe final',q:'GTA VI vendió en su lanzamiento, con la preventa, más de lo que recaudó Avatar en toda su carrera en cines',p:'Recaudación de estrenos del entretenimiento · US$ millones',t:'boss',
+   d:{r:[['GTA VI','videojuego · lanzamiento, con preventa (2026)',3790,C.yel,1],['Avatar','película · toda su carrera en cines',2923,C.pink],['The Eras Tour','Taylor Swift · toda la gira (2023–2024)',2077,C.cyan],['Avengers: Endgame','película · primeros cinco días',1200,C.pink],['GTA V','videojuego · primer día (2013)',800,C.lime]],
      st:[['32,5 M','copias vendió GTA VI antes de salir'],['US$ 8.000 M','o más espera facturar Take-Two en el año fiscal del lanzamiento, contra US$ 6.720 M el anterior'],['230 M','copias lleva GTA V trece años después: el plan es repetirlo']]},
-   take:'GTA VI es la excepción que confirma la regla: un gigante que ya tenía su público antes de existir. Y el día uno es solo el principio: GTA V lleva trece años facturando gracias a su modo online, y Take-Two espera lo mismo de su sucesor.'}]}];
+   take:'GTA VI es la excepción que confirma la regla: un gigante que ya tenía su público antes de existir. Y el lanzamiento es solo el principio: GTA V lleva trece años facturando gracias a su modo online, y Take-Two espera lo mismo de su sucesor.'}]}];
 
 const OV=[
  ['1','La más grande','Factura el triple que el cine y la música juntos, y hace años que es así.'],
  ['2','La clave no es vender juegos','La plata sale del celular y de lo que se compra adentro del juego, no del juego en sí.'],
  ['3','Crece, pero no para todos','Récord de facturación y 58.000 despidos desde 2022. Cada vez cuesta más sumar jugadores.'],
- ['4','Gana el que ya ganó','El 86% del tiempo va a juegos viejos, los 10 más vendidos son sagas o licencias y dos de cada tres indies no llegan a US$ 1.000.'],
+ ['4','Gana el que ya ganó','El 86% del tiempo va a juegos viejos, los 10 más vendidos son sagas o licencias y el 66% de los juegos de Steam no llega a US$ 1.000.'],
  ['5','Del joystick a la pantalla','En 2026 hubo más películas de videojuegos que nunca: Mario, Minecraft y ahora Resident Evil llenan cines.'],
- ['6','GTA VI, el jefe final','Recaudó en un día más que Avatar en toda su carrera en cines. La excepción que confirma la regla.']];
+ ['6','GTA VI, el jefe final','Vendió en su lanzamiento, con la preventa, más de lo que Avatar recaudó en toda su carrera en cines. La excepción que confirma la regla.']];
 
 const SRC={
  rows:[
@@ -321,7 +321,7 @@ const SRC={
   ['1-2 · La clave','Newzoo (dispositivos 2026 y PC 2024); Daniel Ahmad, Niko Partners (75%)','2024–2026','Proyección (2026) y estimación'],
   ['1-3 · El cambio','Informes anuales de Electronic Arts (10-K: live services and other), Take-Two Interactive (recurrent consumer spending) y Ubisoft (player recurring investment)','Años fiscales 2017–2025','Dato informado por las empresas; cálculo propio (%)'],
   ['1-4 · ¿Sube o baja?','Newzoo, Global Games Market Report (diciembre de 2026)','2017–2026','Dato informado; 2026 es proyección'],
-  ['1-5 · Ficha del personaje','Newzoo (Latinoamérica y Roblox); Sensor Tower (descargas de celular); Matthew Ball / Epyllion (inversión)','2025–2026','Datos y estimaciones de cada fuente'],
+  ['1-5 · Ficha del personaje','Newzoo (Latinoamérica y Roblox); Sensor Tower (descargas de celular); Nintendo vía Engadget y PC Gamer (precio y ventas de la Switch 2, precio de la PS5); Matthew Ball / Epyllion (inversión)','2025–2026','Datos y estimaciones de cada fuente'],
   ['1-6 · El costo','ASGC Games Industry Layoffs Tracker (Amir Satvat); GDC State of the Game Industry (noviembre de 2026)','2022–2026','Recuento de casos públicos; 2026 es proyección'],
   ['2-1 · El rival','Matthew Ball / Epyllion (Steam); Circana, Mat Piscatella (consolas en EE.UU.)','2024–2025','Dato observado'],
   ['2-2 · Los gigantes','Sony (ventas de Spider-Man 2 y pérdida por Marathon); filtración de Insomniac; Kotaku y AV Club (Concord); Remedy y analistas finlandeses (Alan Wake 2); China News Service y GamesRadar (Black Myth: Wukong); PLAION y Daniel Vávra (Kingdom Come: Deliverance II); Sandfall (Clair Obscur); Pocketpair (Palworld); IO Interactive y DR (007 First Light); Capcom (Resident Evil Requiem); Alinea Analytics (Astro Bot); Sony y Sucker Punch (Ghost of Yōtei); Warner Bros. Discovery (Suicide Squad)','2023–2026','Ventas informadas por las empresas o estimadas por Alinea Analytics; presupuestos filtrados o estimados por la prensa'],,
@@ -337,7 +337,7 @@ const SRC={
   'Despidos: recuento de casos públicos del tracker de Amir Satvat; 2022 y 2023 provienen del tracker público que usaba antes. 2026 es su proyección a fin de año.',
   'Presupuestos: las empresas casi nunca los publican. El de Spider-Man 2 salió de una filtración de Insomniac; el de Concord es el acuerdo de desarrollo informado por Kotaku; los de Black Myth: Wukong, Kingdom Come: Deliverance II y Alan Wake 2 son estimaciones de prensa o analistas (el de Alan Wake 2 incluye marketing). Clair Obscur y Palworld: los estudios dijeron que costaron menos de US$ 10 M y de ¥1.000 M. Se muestran en escala logarítmica para que entren juegos de US$ 7 M y de US$ 300 M en el mismo gráfico. Las ventas son el último dato público de cada juego, así que no corresponden al mismo momento de su vida comercial.',
   'El cambio: EA informa “live services and other” (compras dentro del juego, expansiones, suscripciones y publicidad) y Take-Two, “recurrent consumer spending” (moneda virtual, contenido adicional y compras dentro del juego), ambos como parte de su facturación según normas contables. El salto de EA entre 2018 y 2020 también refleja un cambio en la norma contable de 2019. Desde 2022 Take-Two incluye a Zynga, que hace juegos de celular, y eso eleva su porcentaje. Ubisoft informa “player recurring investment” (objetos digitales, DLC, pases de temporada, suscripciones y publicidad) sobre sus net bookings, que no son lo mismo que la facturación contable; se usan sus años fiscales con dato anual publicado. Rockstar y 2K son parte de Take-Two. Los años sin dato se dejan vacíos.',
-  'GTA VI: US$ 3.790 M es la estimación de Take-Two de lo que gastaron los compradores el primer día (venta al público), no lo que cobra la empresa. Avatar y Endgame son recaudación bruta en cines; The Eras Tour, recaudación bruta de la gira. Se comparan como escala de cada estreno.',
+  'GTA VI: US$ 3.790 M es la estimación de Take-Two de las ventas al público hasta el final del día de lanzamiento (19 de noviembre de 2026), contando la preventa: 32,5 M de copias se vendieron antes de salir y la empresa no separa cuánto se cobró ese día. Es venta al público, no lo que cobra la empresa. Avatar y Endgame son recaudación bruta en cines; The Eras Tour, recaudación bruta de la gira. Se comparan como escala de cada estreno.',
   'Cálculos propios: cocientes (×), sumas y porcentajes. Montos en dólares nominales de cada año.']};
 
 function tiles(el,d){if(d.st)el.insertAdjacentHTML('beforeend','<div class="st">'+d.st.map(t=>`<div><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>`).join('')+'</div>')}
